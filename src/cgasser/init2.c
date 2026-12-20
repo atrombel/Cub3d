@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init2.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:30:06 by cgasser           #+#    #+#             */
-/*   Updated: 2026/11/02 11:59:07 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/14 10:02:23 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,8 +70,8 @@ int	get_player_pos(t_data *data)
 		{
 			if (ft_is_player(data->map.map_save[i][j]))
 			{
-				data->player.x = j;
-				data->player.y = i;
+				data->player.x = j + 0.5;
+				data->player.y = i + 0.5;
 				return (0);
 			}
 			j++;
@@ -85,7 +85,7 @@ int	get_player_angle(t_data *data)
 {
 	int	x;
 	int	y;
-	
+
 	x = data->player.x;
 	y = data->player.y;
 	if (data->map.map_save[y][x] == 'E')

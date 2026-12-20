@@ -51,8 +51,6 @@ int	map_expand_and_add_line(char *current_line, t_data *data)
 		print_error("map allocation failed\n");
 		return (1);
 	}
-		printf("line              : %d\n", data->map.line);
-	printf("alors map_save[%d] = %s\n",data->map.line, data->map.map_save[data->map.line]);
 
 	data->map.map_save[data->map.line + 1] = NULL;
 	data->map.line ++;

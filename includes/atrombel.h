@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   atrombel.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atrombel <atrombel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:56:00 by atrombel          #+#    #+#             */
-/*   Updated: 2026/09/18 13:56:02 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/20 11:54:24 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,12 @@ void	free_all(t_data *data);
 int		parser_map_check(t_data *data);
 int		parser_map_player_check(char *line, t_data *data, int y);
 void	flood_fill_map(t_data *data, int x, int y, char **map);
+
+//raycasting
+int		raycasting_main(t_data* data);
+void	raycasting_init(t_data* data);
+double	ray_dda(t_raycasting *ray, t_map *map);
+void	rendering_3d(t_data* data);
+
 
 #endif

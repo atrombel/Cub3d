@@ -27,7 +27,6 @@ int	ft_game_init(t_data *data)
 	data->time.last_time = get_time();
 	render_frame(data);
 	return (0);
-
 }
 
 int	ft_display_init(t_data *data)
@@ -40,7 +39,6 @@ int	ft_display_init(t_data *data)
 	if (ft_img_init(&data->display))
 		return (1);
 	return (0);
-
 }
 
 //init the window using the screen size
@@ -77,11 +75,11 @@ int	ft_get_scale(t_data *data)
 //init the img object (frame)
 int	ft_img_init(t_display *display)
 {
-	display->frame.ptr = mlx_new_image(display->mlx_ptr, WIN_WIDTH, 
+	display->frame.ptr = mlx_new_image(display->mlx_ptr, WIN_WIDTH,
 				    WIN_HEIGHT);
 	if (!display->frame.ptr)
 		return (1);
-	display->frame.addr = mlx_get_data_addr(display->frame.ptr, 
+	display->frame.addr = mlx_get_data_addr(display->frame.ptr,
 					 &display->frame.bpp,
 					 &display->frame.sl,
 					 &display->frame.en);

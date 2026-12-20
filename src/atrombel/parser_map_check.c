@@ -14,8 +14,8 @@ int	parser_map_player_check(char *line, t_data *data, int y)
 		if (line[i] == 'N' || line[i] == 'S'
 					|| line[i] == 'E' || line[i] == 'W')
 		{
-			data->map.player_x = i;
-			data->map.player_y = y;
+			data->map.player_x = i + 0.5;
+			data->map.player_y = y + 0.5;
 			data->map.player_defined = true;
 		}
 		i++;
