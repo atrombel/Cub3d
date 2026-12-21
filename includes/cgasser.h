@@ -6,7 +6,7 @@
 /*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 15:30:45 by cgasser           #+#    #+#             */
-/*   Updated: 2026/10/23 15:16:38 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/21 14:21:44 by cgasser          ###   ####lausanne.ch   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ int	ft_draw_map(t_data *data);
 int	ft_key_press(int key, t_data *data);
 int	ft_key_release(int key, t_data *data);
 int	ft_loop_hook(t_data *data);
+int	ft_destroyNotify(t_data *data);
 
 void	ft_update_rotation(t_data *data);
 void	ft_update_movement(t_data *data);

@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:32:27 by cgasser           #+#    #+#             */
-/*   Updated: 2026/12/09 14:42:18 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:22:07 by cgasser          ###   ####lausanne.ch   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,7 @@ int	ft_loop_hook(t_data *data)
 	update_delta_time(data);
 	ft_update_rotation(data);
 	ft_update_movement(data);
-
-
 	render_frame(data);
-
 	return (0);
 }
 

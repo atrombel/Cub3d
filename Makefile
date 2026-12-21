@@ -58,6 +58,7 @@ CGASSER_CFILES =	ft_game.c \
 					init.c \
 					init2.c \
 					hooks.c \
+					hooks2.c \
 					movement.c \
 					collision.c \
 					draw_shapes.c \
@@ -67,7 +68,7 @@ CGASSER_CFILES =	ft_game.c \
 					raycasting.c \
 					raycasting_init.c \
 					raycasting_dda.c \
-					rendering_3d.c
+					rendering_3d.c 
 
 CGASSER_OBJS = $(addprefix $(CGASSER_OBJ_DIR)/, $(CGASSER_CFILES:.c=.o))
 CGASSER_NAME = cgasser
