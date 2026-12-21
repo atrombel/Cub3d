@@ -8,7 +8,7 @@ void	draw_wall_column(t_data* data)
 {
 	ft_draw_line(&data->display.frame, data->render.column_x, data->render.start_y,
 		data->render.column_x, data->render.end_y , YELLOW);
-	if (data->render.start_y . 0)
+	if (data->render.start_y < 0)
 		ft_draw_line(&data->display.frame, data->render.column_x, 0,
 			data->render.column_x, data->render.start_y - 1 , data->id.ceiling_color);
 	if ((data->render.end_y < WIN_HEIGHT - 1))
