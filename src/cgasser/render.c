@@ -3,27 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:38:16 by cgasser           #+#    #+#             */
-/*   Updated: 2026/11/02 12:13:31 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/20 17:16:38 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cgasser.h"
+#include "atrombel.h"
 
-int	ft_draw_map(t_data *data);
+int		ft_draw_map(t_data *data);
 void	draw_player(t_data *data);
 void	draw_direction(t_data *data);
+
 
 void	render_frame(t_data *data)
 {
 	ft_memset(data->display.frame.addr, 0,
 		data->display.frame.sl * WIN_HEIGHT);
 
-	ft_draw_map(data);
-	draw_player(data);
-	draw_direction(data);
+	// ft_draw_map(data);
+	// draw_player(data);
+	// draw_direction(data);
+	raycasting_main(data);
 
 	mlx_put_image_to_window(
 		data->display.mlx_ptr,
@@ -65,6 +68,7 @@ void	draw_player(t_data *data)
 		data->display.scale / 8);
 }
 
+// a delet esi unuse
 void	draw_direction(t_data *data)
 {
 	int	start_x;

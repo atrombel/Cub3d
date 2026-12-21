@@ -45,9 +45,10 @@ ATROMBEL_CFILES = 	parser_main.c \
 					is_next_line_map.c \
 					map_storing.c \
 					ft_init.c \
-					color_storage.c\
-					parser_map_check.c\
-					flood_fill_map.c
+					color_storage.c \
+					parser_map_check.c \
+					flood_fill_map.c \
+
 
 ATROMBEL_OBJS = $(addprefix $(ATROMBEL_OBJ_DIR)/, $(ATROMBEL_CFILES:.c=.o))
 ATROMBEL_NAME = atrombel
@@ -63,9 +64,10 @@ CGASSER_CFILES =	ft_game.c \
 					render.c \
 					utils.c \
 					cleanup.c \
-
-
-
+					raycasting.c \
+					raycasting_init.c \
+					raycasting_dda.c \
+					rendering_3d.c
 
 CGASSER_OBJS = $(addprefix $(CGASSER_OBJ_DIR)/, $(CGASSER_CFILES:.c=.o))
 CGASSER_NAME = cgasser
@@ -81,6 +83,7 @@ MLX_LINUX_A = $(MLX_LIB_DIR)/libmlx_Linux.a
 MLX_A_ALL = $(MLX_A) $(MLX_LINUX_A)
 
 HFILES = cub3D.h atrombel.h cgasser.h
+HEADERS = $(addprefix $(INC_DIR)/, $(HFILES))
 
 NAME = cub3D
 
@@ -89,7 +92,7 @@ all: $(NAME)
 $(NAME): $(OBJS) $(ATROMBEL_OBJS) $(CGASSER_OBJS) $(LIBFT) $(MLX_A_ALL)
 	$(CC) $(CFLAGS) $(OBJS) $(ATROMBEL_OBJS) $(CGASSER_OBJS) $(LIBFT) $(MLX_A_ALL) $(LDLIBS) -o $@
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -I $(INC_DIR) -I $(LIBFT_INC_DIR) -I $(MLX_LIB_DIR) -c $< -o $@
 

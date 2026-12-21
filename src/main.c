@@ -70,8 +70,48 @@ void	debug_print_data(t_data *data)
 		data->map.map_y_max = i;
 	printf("data->map.map_y_max =  %d\n",data->map.map_y_max);
 	printf("data->map.map_x_max =  %d\n",data->map.map_x_max);
+	printf("\n========== ENGINE DEBUG ==========\n");
+
+	printf("\n--- CONSTANTS ---\n");
+	printf("WIN_WIDTH         : %d\n", WIN_WIDTH);
+	printf("WIN_HEIGHT        : %d\n", WIN_HEIGHT);
+	printf("PLAYER_SPEED      : %f\n", PLAYER_SPEED);
+	printf("PLAYER_ROT_SPEED  : %f\n", PLAYER_ROT_SPEED);
+	printf("PLAYER_RADIUS     : %f\n", PLAYER_RADIUS);
+	printf("DIRECTION_LENGTH  : %d\n", DIRECTION_LENGTH);
+	printf("PI                : %.15f\n", PI);
+	printf("FOV (rad)         : %f\n", FOV);
+	printf("FOV (deg)         : %f\n", FOV * 180.0 / PI);
 
 
+	printf("\n--- DISPLAY ---\n");
+	printf("mlx_ptr           : %p\n", data->display.mlx_ptr);
+	printf("win_ptr           : %p\n", data->display.win_ptr);
+	printf("scale             : %d\n", data->display.scale);
+
+	printf("\n--- IMAGE / FRAME ---\n");
+	printf("ptr               : %p\n", data->display.frame.ptr);
+	printf("addr              : %p\n", (void *)data->display.frame.addr);
+	printf("bpp               : %d\n", data->display.frame.bpp);
+	printf("sl                : %d\n", data->display.frame.sl);
+	printf("en                : %d\n", data->display.frame.en);
+	printf("wh                : %d\n", data->display.frame.wh);
+	printf("ht                : %d\n", data->display.frame.ht);
+
+	printf("\n--- KEYS ---\n");
+	printf("W                 : %d\n", data->keys.w);
+	printf("A                 : %d\n", data->keys.a);
+	printf("S                 : %d\n", data->keys.s);
+	printf("D                 : %d\n", data->keys.d);
+	printf("LEFT              : %d\n", data->keys.left);
+	printf("RIGHT             : %d\n", data->keys.right);
+	printf("ESC               : %d\n", data->keys.esc);
+
+	printf("\n--- TIME ---\n");
+	printf("delta_time        : %.9f\n", data->time.delta_time);
+	printf("last_time         : %.9f\n", data->time.last_time);
+
+	printf("\n==================================\n");
 }
 
 int	main(int argc, char **argv)
@@ -82,9 +122,9 @@ int	main(int argc, char **argv)
 	if (parser_main(&data, argv[1], argc) == 1)
 		return (free_all(&data), 1);
 	//debug_print_data(&data);
-	//printf("=======================================================================================\n");// to remove
 	ft_game(&data);
 	printf("end of execution, MAP VALID\n");// to remove
 	free_all(&data);
 	return (0);
+
 }

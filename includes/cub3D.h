@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atrombel <atrombel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:54:50 by atrombel          #+#    #+#             */
-/*   Updated: 2026/10/30 09:06:38 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/20 18:12:38 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,13 @@
 
 # define PLAYER_RADIUS 0.125
 
+# define PI 3.141592653589793
+# define FOV (PI / 3.0)
+# define EPSILON 0.0000000001// Tolerance for floating-point approximations near zero.
+# define RAY_COUNT WIN_WIDTH //nbr of raycast should be > 0 and should be the size of the screen width
+# define ANGLE_INCREMENT (FOV / (RAY_COUNT - 1))
+# define HEX_DIGITS "0123456789ABCDEF"
+
 //attention to free les char * liked to " au no ea we so "
 // est ce que je dois stocker les fd des path ?
 typedef struct s_identifier
@@ -53,6 +60,8 @@ typedef struct s_identifier
 	int		c[3];
 	int		c_count;
 	bool	c_check_status;
+	int 	floor_color;
+	int 	ceiling_color;
 
 } t_identifier;
 
@@ -92,7 +101,8 @@ typedef struct s_display
 	void	*mlx_ptr; //mlx objet ptr
 	void	*win_ptr; //window ptr
 	t_img	frame;//frame (mlx image pushed to the window)
-	int	scale;//scale factor between the map and the frame
+	int		scale;//scale factor between the map and the frame
+	t_img	tex_north;
 }	t_display;
 
 //player settings
@@ -125,6 +135,35 @@ typedef struct s_time
 	double	last_time;
 }	t_time;
 
+typedef struct s_raycasting
+{
+	double	delta_h; // distance between two successive horizontal intersection
+	double	delta_v; // distance between two successive vertical intersection
+	double	distance_h; // player to horizontal interseciton -----
+	double	distance_v; // player to vertical interseciton |
+	double	x; // player x cordinate
+	double	y; // player y cordinate
+	double	angle_abs; // ray angle based on the map coordinate system. 0° is east and 90° (pi/2) is south
+	double	angle_rel; // ray angle based on field of view, straight in front  of player = 0 | left  of player = -Θ and right = Θ
+	int		map_x;// cordinate of the current map square expl player (2.44, 4,55) is map cordinate (2,4)
+	int		map_y;
+	int		step_x;// Direction of movement along the X-axis
+	int		step_y;
+}	t_raycasting;
+
+typedef struct s_rendering
+{
+	int		nbr_ray;// same a monoitor width
+	int		column_x;// horizotal position of the column to draw  in pixels
+	double	dist_wall;// distance between player and wall returned by dda
+	double	corrected_dist;// distance between player and wall returned by dda and corrected fish eye
+	double	k;// Projection scale factor from world units to screen pixels
+	double	ratio;// Apparent wall height on the virtual projection plane at a distance of 1 unit (similar triangles thales)
+	double	wall_height; // Projected wall height in pixels
+	int		start_y;
+	int		end_y;
+} t_rendering ;
+
 typedef struct s_data
 {
 	t_identifier	id;
@@ -133,6 +172,8 @@ typedef struct s_data
 	t_player		player;
 	t_keys			keys;
 	t_time			time;
+	t_raycasting	ray;
+	t_rendering		render;
 }	t_data;
 
 #endif

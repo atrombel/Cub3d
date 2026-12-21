@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:32:27 by cgasser           #+#    #+#             */
-/*   Updated: 2026/11/02 09:32:51 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/09 14:42:18 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,14 +53,15 @@ int	ft_key_release(int key, t_data *data)
 	return (0);
 }
 
+
 int	ft_loop_hook(t_data *data)
 {
 	if (data->keys.esc)
 		return (ft_kill_mlx(data), 0);
 	update_delta_time(data);
-
 	ft_update_rotation(data);
 	ft_update_movement(data);
+
 
 	render_frame(data);
 
