@@ -31,6 +31,8 @@
 # define PLAYER_SPEED 4.0
 # define PLAYER_ROT_SPEED 2.0
 
+# define MOUSE_SENSITIVITY 0.00005
+
 # define DIRECTION_LENGTH 100
 
 # define PLAYER_RADIUS 0.125
@@ -134,6 +136,11 @@ typedef struct s_keys
 	int		esc;
 }	t_keys;
 
+typedef struct s_mouse
+{
+	int	delta_x;
+}	t_mouse;
+
 //keep track of time between frame, in second
 typedef struct s_time
 {
@@ -178,9 +185,11 @@ typedef struct s_data
 	t_display		display;
 	t_player		player;
 	t_keys			keys;
+	t_mouse			mouse;
 	t_time			time;
 	t_raycasting	ray;
 	t_rendering		render;
+	bool			focused;
 }	t_data;
 
 #endif

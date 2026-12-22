@@ -12,43 +12,18 @@
 
 #include "cgasser.h"
 
-int	get_player_pos(t_data *data);
 int	get_player_angle(t_data *data);
 int	ft_is_player(char c);
 
 int	ft_player_init(t_data *data)
 {
-	if (get_player_pos(data))
-		return (1);
+	data->player.x = data->map.player_x + 0.5;
+	data->player.y = data->map.player_y + 0.5;
 	if (get_player_angle(data))
 		return (1);
 	data->player.move_speed = PLAYER_SPEED;
 	data->player.rot_speed = PLAYER_ROT_SPEED;
 	return (0);
-}
-
-int	get_player_pos(t_data *data)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (data->map.map_save[i])
-	{
-		j = 0;
-		while (data->map.map_save[i][j])
-		{
-			if (ft_is_player(data->map.map_save[i][j]))
-			{
-				data->player.x = j + 0.5;
-				data->player.y = i + 0.5;
-				return (0);
-			}
-			j++;
-		}
-		i++;
-	}
-	return (1);
 }
 
 int	get_player_angle(t_data *data)
