@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:54:50 by atrombel          #+#    #+#             */
-/*   Updated: 2026/12/21 14:22:05 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/22 15:49:43 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,10 @@
 # define EPSILON 0.0000000001// Tolerance for floating-point approximations near zero.
 # define RAY_COUNT WIN_WIDTH //nbr of raycast should be > 0 and should be the size of the screen width
 # define ANGLE_INCREMENT (FOV / (RAY_COUNT - 1))
-# define HEX_DIGITS "0123456789ABCDEF"
+# define NORTH 0// Ray hits the north-facing wall surface
+# define SOUTH 1
+# define EAST 2
+# define WEST 3
 
 //attention to free les char * liked to " au no ea we so "
 // est ce que je dois stocker les fd des path ?
@@ -102,7 +105,10 @@ typedef struct s_display
 	void	*win_ptr; //window ptr
 	t_img	frame;//frame (mlx image pushed to the window)
 	int		scale;//scale factor between the map and the frame
-	t_img	tex_north;
+	t_img		tex_north; // Loaded north-facing wall texture
+	t_img		tex_south; // Loaded south-facing wall texture
+	t_img		tex_west;  // Loaded west-facing wall texture
+	t_img		tex_east;  // Loaded east-facing wall texture
 }	t_display;
 
 //player settings
@@ -149,6 +155,7 @@ typedef struct s_raycasting
 	int		map_y;
 	int		step_x;// Direction of movement along the X-axis
 	int		step_y;
+	int		hit_side;//side hit by ray north = 0  south = 1 etc
 }	t_raycasting;
 
 typedef struct s_rendering

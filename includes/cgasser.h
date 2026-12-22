@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cgasser.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 15:30:45 by cgasser           #+#    #+#             */
-/*   Updated: 2026/12/21 14:21:44 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/22 15:50:23 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

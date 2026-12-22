@@ -49,7 +49,6 @@ ATROMBEL_CFILES = 	parser_main.c \
 					parser_map_check.c \
 					flood_fill_map.c \
 
-
 ATROMBEL_OBJS = $(addprefix $(ATROMBEL_OBJ_DIR)/, $(ATROMBEL_CFILES:.c=.o))
 ATROMBEL_NAME = atrombel
 
@@ -68,7 +67,8 @@ CGASSER_CFILES =	ft_game.c \
 					raycasting.c \
 					raycasting_init.c \
 					raycasting_dda.c \
-					rendering_3d.c 
+					rendering_3d.c \
+					texture_loading.c
 
 CGASSER_OBJS = $(addprefix $(CGASSER_OBJ_DIR)/, $(CGASSER_CFILES:.c=.o))
 CGASSER_NAME = cgasser

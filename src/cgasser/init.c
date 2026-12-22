@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgasser <cgasser@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:20:23 by cgasser           #+#    #+#             */
-/*   Updated: 2026/11/02 11:59:08 by cgasser          ###   ####lausanne.ch   */
+/*   Updated: 2026/12/22 15:51:25 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cgasser.h"
+#include "atrombel.h"
 
 int	ft_display_init(t_data *data);
 int	ft_win_init(t_display *display);
@@ -22,6 +23,8 @@ int	ft_game_init(t_data *data)
 	if (ft_display_init(data))
 		return (1);
 	if (ft_player_init(data))
+		return (1);
+	if (texture_loading(data))
 		return (1);
 	ft_memset(&data->keys, 0, sizeof(struct s_keys));
 	data->time.last_time = get_time();

@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:56:00 by atrombel          #+#    #+#             */
-/*   Updated: 2026/12/20 11:54:24 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:53:29 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ int		raycasting_main(t_data* data);
 void	raycasting_init(t_data* data);
 double	ray_dda(t_raycasting *ray, t_map *map);
 void	rendering_3d(t_data* data);
+int		texture_loading(t_data *data);
 
 
 #endif

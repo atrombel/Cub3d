@@ -8,7 +8,7 @@ static int	is_ray_on_wall(t_raycasting *ray, t_map *map)
 		return (1);
 	return (0);
 }
-
+//Digital Differential Analyzer algo
 double	ray_dda(t_raycasting *ray, t_map *map)
 {
 	while (1)
