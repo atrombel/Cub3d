@@ -22,13 +22,12 @@ int	ft_player_init(t_data *data);
 
 double	get_time(void);
 
-int	ft_map_dim(t_map *map);
 int	ft_draw_map(t_data *data);
 
 int	ft_key_press(int key, t_data *data);
 int	ft_key_release(int key, t_data *data);
 int	ft_loop_hook(t_data *data);
-int	ft_destroyNotify(t_data *data);
+int	ft_destroynotify(t_data *data);
 
 void	ft_update_rotation(t_data *data);
 void	ft_update_movement(t_data *data);

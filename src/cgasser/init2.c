@@ -16,36 +16,6 @@ int	get_player_pos(t_data *data);
 int	get_player_angle(t_data *data);
 int	ft_is_player(char c);
 
-int	ft_map_dim(t_map *map)
-{
-	int	i;
-	int	j;
-	int	max_i;
-	int	max_j;
-
-	max_i = 0;
-	max_j = 0;
-	i = 0;
-	while (map->map_save[i])
-	{
-		j = 0;
-		while (map->map_save[i][j])
-		{
-			if (j > max_j)
-				max_j = j;
-			j++;
-		}
-		if (i > max_i)
-			max_i = i;
-		i++;
-	}
-	max_i++;
-	max_j++;
-	map->map_x_max = max_i;
-	map->map_y_max = max_j;
-	return (0);
-}
-
 int	ft_player_init(t_data *data)
 {
 	if (get_player_pos(data))
@@ -111,4 +81,3 @@ int	ft_is_player(char c)
 		return (c);
 	return (0);
 }
-

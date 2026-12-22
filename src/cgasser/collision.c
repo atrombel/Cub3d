@@ -23,7 +23,6 @@ void	ft_try_move_player(t_data *data, double dx, double dy)
 
 	new_x = data->player.x + dx;
 	new_y = data->player.y + dy;
-
 	check_x = new_x;
 	if (dx > 0)
 		check_x += PLAYER_RADIUS;
@@ -42,12 +41,11 @@ void	ft_try_move_player(t_data *data, double dx, double dy)
 
 int	position_is_valid(t_data *data, double x, double y)
 {
-	int map_x;
-	int map_y;
+	int	map_x;
+	int	map_y;
 
 	map_x = (int)x;
 	map_y = (int)y;
-
 	if (map_x < 0 || map_y < 0
 		|| map_y >= data->map.map_x_max
 		|| map_x >= data->map.map_y_max)

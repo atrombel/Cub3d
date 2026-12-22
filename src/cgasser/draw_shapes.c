@@ -20,7 +20,6 @@ int	ft_draw_wall(t_display *display, int i, int j)
 	int	y;
 	int	k;
 
-
 	x = j * display->scale;
 	y = i * display->scale;
 	k = 0;
@@ -29,12 +28,12 @@ int	ft_draw_wall(t_display *display, int i, int j)
 		if (ft_pixel_put(&display->frame, x + k, y, WHITE))
 			return (1);
 		if (ft_pixel_put(&display->frame, x + k,
-			y + display->scale - 1, WHITE))
+				y + display->scale - 1, WHITE))
 			return (1);
 		if (ft_pixel_put(&display->frame, x, y + k, WHITE))
 			return (1);
 		if (ft_pixel_put(&display->frame,
-			x + display->scale - 1,	y + k, WHITE))
+				x + display->scale - 1, y + k, WHITE))
 			return (1);
 		k++;
 	}
@@ -66,14 +65,14 @@ int	ft_draw_circle(t_display *display, int cx, int cy, int radius)
 }
 
 int	ft_draw_line(t_img *img, int x0, int y0, int x1, int y1,
-		 unsigned int color)
+		unsigned int color)
 {
 	double	x;
 	double	y;
 	double	x_inc;
 	double	y_inc;
-	int	steps;
-	int	i;
+	int		steps;
+	int		i;
 
 	steps = ft_max_int(ft_abs_int(x1 - x0), ft_abs_int(y1 - y0));
 	if (steps == 0)

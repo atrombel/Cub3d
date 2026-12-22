@@ -14,6 +14,7 @@
 
 int	ft_kill_mlx(t_data *data)
 {
+	mlx_destroy_image(data->display.mlx_ptr, data->display.frame.ptr);
 	mlx_destroy_window(data->display.mlx_ptr, data->display.win_ptr);
 	mlx_destroy_display(data->display.mlx_ptr);
 	return (0);

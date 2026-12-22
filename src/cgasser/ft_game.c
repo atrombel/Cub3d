@@ -17,7 +17,7 @@ int	ft_game(t_data *data)
 {
 	if (ft_game_init(data))
 		return (1);
-	mlx_hook(data->display.win_ptr, 17, 0L, &ft_destroyNotify, data);
+	mlx_hook(data->display.win_ptr, 17, 0L, &ft_destroynotify, data);
 	mlx_hook(data->display.win_ptr, 2, 1L << 0, &ft_key_press, data);
 	mlx_hook(data->display.win_ptr, 3, 1L << 1, &ft_key_release, data);
 	mlx_loop_hook(data->display.mlx_ptr, &ft_loop_hook, data);

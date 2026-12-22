@@ -12,7 +12,7 @@
 
 #include "cgasser.h"
 
-int	ft_destroyNotify(t_data *data)
+int	ft_destroynotify(t_data *data)
 {
 	data->keys.esc = 1;
 	return (0);

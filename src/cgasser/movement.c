@@ -13,6 +13,8 @@
 #include "cgasser.h"
 
 void	normalize_angle(double *angle);
+void	ft_update_movement_right(t_data *data, double *move_x, double *move_y,
+			double speed);
 
 void	ft_update_rotation(t_data *data)
 {
@@ -57,10 +59,16 @@ void	ft_update_movement(t_data *data)
 		move_x += sin(data->player.angle) * speed;
 		move_y -= cos(data->player.angle) * speed;
 	}
+	ft_update_movement_right(data, &move_x, &move_y, speed);
+	ft_try_move_player(data, move_x, move_y);
+}
+
+void	ft_update_movement_right(t_data *data, double *move_x, double *move_y,
+			double speed)
+{
 	if (data->keys.d)
 	{
-		move_x -= sin(data->player.angle) * speed;
-		move_y += cos(data->player.angle) * speed;
+		*move_x -= sin(data->player.angle) * speed;
+		*move_y += cos(data->player.angle) * speed;
 	}
-	ft_try_move_player(data, move_x, move_y);
 }

@@ -53,7 +53,6 @@ int	ft_key_release(int key, t_data *data)
 	return (0);
 }
 
-
 int	ft_loop_hook(t_data *data)
 {
 	if (data->keys.esc)

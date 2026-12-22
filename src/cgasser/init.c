@@ -33,7 +33,6 @@ int	ft_display_init(t_data *data)
 {
 	if (ft_win_init(&data->display))
 		return (1);
-	ft_map_dim(&data->map);
 	if (ft_get_scale(data))
 		return (1);
 	if (ft_img_init(&data->display))
@@ -48,7 +47,7 @@ int	ft_win_init(t_display *display)
 	if (!display->mlx_ptr)
 		return (1);
 	display->win_ptr = mlx_new_window(display->mlx_ptr, WIN_WIDTH,
-				   WIN_HEIGHT, "cub3doom");
+			WIN_HEIGHT, "cub3doom");
 	if (!display->win_ptr)
 		return (1);
 	return (0);
@@ -76,13 +75,12 @@ int	ft_get_scale(t_data *data)
 int	ft_img_init(t_display *display)
 {
 	display->frame.ptr = mlx_new_image(display->mlx_ptr, WIN_WIDTH,
-				    WIN_HEIGHT);
+			WIN_HEIGHT);
 	if (!display->frame.ptr)
 		return (1);
 	display->frame.addr = mlx_get_data_addr(display->frame.ptr,
-					 &display->frame.bpp,
-					 &display->frame.sl,
-					 &display->frame.en);
+			&display->frame.bpp,
+			&display->frame.sl,
+			&display->frame.en);
 	return (0);
 }
-

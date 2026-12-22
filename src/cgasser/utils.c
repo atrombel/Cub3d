@@ -25,5 +25,3 @@ int	ft_max_int(int i, int j)
 		return (i);
 	return (j);
 }
-
-
