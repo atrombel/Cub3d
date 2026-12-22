@@ -24,6 +24,13 @@ void	ft_update_rotation(t_data *data)
 	if (data->keys.right)
 		data->player.angle += data->player.rot_speed
 			* data->time.delta_time;
+	if (data->mouse.delta_x != 0)
+	{
+		data->player.angle += data->mouse.delta_x * MOUSE_SENSITIVITY;
+		data->mouse.delta_x = 0;
+		mlx_mouse_move(data->display.mlx_ptr, data->display.win_ptr,
+			WIN_WIDTH / 2, WIN_HEIGHT / 2);
+	}
 	normalize_angle(&data->player.angle);
 }
 

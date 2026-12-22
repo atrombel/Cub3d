@@ -58,6 +58,8 @@ int	ft_loop_hook(t_data *data)
 	if (data->keys.esc)
 		return (ft_kill_mlx(data), 0);
 	update_delta_time(data);
+	if (!data->focused)
+		return (0);
 	ft_update_rotation(data);
 	ft_update_movement(data);
 	render_frame(data);

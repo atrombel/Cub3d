@@ -19,11 +19,13 @@ int	ft_img_init(t_display *display);
 
 int	ft_game_init(t_data *data)
 {
+	data->focused = true;
 	if (ft_display_init(data))
 		return (1);
 	if (ft_player_init(data))
 		return (1);
 	ft_memset(&data->keys, 0, sizeof(struct s_keys));
+	ft_memset(&data->mouse, 0, sizeof(struct s_mouse));
 	data->time.last_time = get_time();
 	render_frame(data);
 	return (0);
@@ -60,8 +62,8 @@ int	ft_get_scale(t_data *data)
 	int	scale_x;
 	int	scale_y;
 
-	scale_x = WIN_HEIGHT / data->map.map_x_max;
-	scale_y = WIN_WIDTH / data->map.map_y_max;
+	scale_x = WIN_WIDTH / (data->map.map_x_max + 1);
+	scale_y = WIN_HEIGHT / (data->map.map_y_max + 1);
 	if (scale_x < 1 || scale_y < 1)
 		return (1);
 	if (scale_x < scale_y)

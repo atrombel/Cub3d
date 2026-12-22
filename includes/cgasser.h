@@ -28,6 +28,10 @@ int	ft_key_press(int key, t_data *data);
 int	ft_key_release(int key, t_data *data);
 int	ft_loop_hook(t_data *data);
 int	ft_destroynotify(t_data *data);
+int	ft_mouse_move(int x, int y, t_data *data);
+
+int	ft_focus_out(t_data *data);
+int	ft_focus_in(t_data *data);
 
 void	ft_update_rotation(t_data *data);
 void	ft_update_movement(t_data *data);
