@@ -28,7 +28,7 @@ void	draw_wall_column(t_data* data, t_img	*texture)
 	y = data->render.start_y;
 	while (y < data->render.end_y)
 	{
-		texture_y = (y - data->render.start_y) / texture_scale;
+		texture_y = (y - data->render.raw_start_y) / texture_scale;
 		ft_pixel_put(&data->display.frame, data->render.column_x, y, ft_pixel_get_color(texture, data->ray.texture_x, texture_y));
 		y++;
 	}
@@ -41,6 +41,7 @@ void	wall_height_calculation(t_data* data)
 	data->render.wall_height = data->render.ratio * data->render.k;
 	data->render.start_y = (WIN_HEIGHT / 2) - (data->render.wall_height / 2);
 	data->render.end_y = (WIN_HEIGHT / 2) + (data->render.wall_height / 2);
+	data->render.raw_start_y = data->render.start_y;
 	if (data->render.start_y < 0)
 		data->render.start_y = 0;
 	if (data->render.end_y >= WIN_HEIGHT)

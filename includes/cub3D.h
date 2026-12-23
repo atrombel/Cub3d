@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:54:50 by atrombel          #+#    #+#             */
-/*   Updated: 2026/12/23 16:09:52 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:17:12 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,8 +179,9 @@ typedef struct s_rendering
 	double	k;// Projection focal length in pixels
 	double	ratio;// Inverse corrected distance
 	double	wall_height;// Projected wall height in pixels
-	int		start_y;// First visible wall pixel
-	int		end_y;// Last visible wall pixel
+	double	raw_start_y;// Projected wall top before clipping
+	int		start_y;// First visible wall pixel after clipping
+	int		end_y;// Last visible wall pixel after clipping
 }	t_rendering;
 
 typedef struct s_data
