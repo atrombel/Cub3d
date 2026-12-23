@@ -58,6 +58,7 @@ int raycasting_main(t_data* data)
 
 	data->ray.angle_rel = -1 * (FOV / 2);
 	data->render.nbr_ray = RAY_COUNT;
+	data->render.k = (WIN_WIDTH / 2) / (tan(FOV / 2));
 	while (data->render.nbr_ray > 0)
 	{
 		raycasting_init(data);
@@ -66,7 +67,6 @@ int raycasting_main(t_data* data)
 		// draw_ray(data, data->render.dist_wall);// a delete maybe
 		texture = select_texture(data);
 		calculate_texture_x(data, texture);
-
 		data->render.column_x = RAY_COUNT - data->render.nbr_ray;
 		rendering_3d(data, texture);
 		data->ray.angle_rel += ANGLE_INCREMENT;

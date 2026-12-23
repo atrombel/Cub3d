@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:56:00 by atrombel          #+#    #+#             */
-/*   Updated: 2026/12/23 16:07:46 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:39:46 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	flood_fill_map(t_data *data, int x, int y, char **map);
 int		raycasting_main(t_data* data);
 void	raycasting_init(t_data* data);
 double	ray_dda(t_ray *ray, t_map *map);
-void	rendering_3d(t_data *data, t_img	*texture;);
+void	rendering_3d(t_data *data, t_img	*texture);
 int		texture_loading(t_data *data);
 int		ft_pixel_put(t_img *img, int x, int y, unsigned int color);
 
