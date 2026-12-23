@@ -12,8 +12,8 @@ int	load_texture(void *mlx_ptr, char *path, t_img *texture)
 			&texture->bpp, &texture->sl, &texture->en);
 	if (texture->addr == NULL)
 		return (1);
-	printf("texture->addr = %p\n", (void *)texture->addr);
-	printf("texture->ptr = %p\n", texture->ptr);
+	// printf("texture->addr = %p\n", (void *)texture->addr);
+	// printf("texture->ptr = %p\n", texture->ptr);
 	return (0);
 }
 

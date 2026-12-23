@@ -6,7 +6,7 @@
 /*   By: atrombel <atrombel@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 13:54:50 by atrombel          #+#    #+#             */
-/*   Updated: 2026/12/22 15:49:43 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:09:52 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,10 +103,10 @@ typedef struct s_img
 //display settings
 typedef struct s_display
 {
-	void	*mlx_ptr; //mlx objet ptr
-	void	*win_ptr; //window ptr
-	t_img	frame;//frame (mlx image pushed to the window)
-	int		scale;//scale factor between the map and the frame
+	void		*mlx_ptr; //mlx objet ptr
+	void		*win_ptr; //window ptr
+	t_img		frame;//frame (mlx image pushed to the window)
+	int			scale;//scale factor between the map and the frame
 	t_img		tex_north; // Loaded north-facing wall texture
 	t_img		tex_south; // Loaded south-facing wall texture
 	t_img		tex_west;  // Loaded west-facing wall texture
@@ -148,35 +148,40 @@ typedef struct s_time
 	double	last_time;
 }	t_time;
 
-typedef struct s_raycasting
+typedef struct s_ray
 {
-	double	delta_h; // distance between two successive horizontal intersection
-	double	delta_v; // distance between two successive vertical intersection
-	double	distance_h; // player to horizontal interseciton -----
-	double	distance_v; // player to vertical interseciton |
-	double	x; // player x cordinate
-	double	y; // player y cordinate
-	double	angle_abs; // ray angle based on the map coordinate system. 0° is east and 90° (pi/2) is south
-	double	angle_rel; // ray angle based on field of view, straight in front  of player = 0 | left  of player = -Θ and right = Θ
-	int		map_x;// cordinate of the current map square expl player (2.44, 4,55) is map cordinate (2,4)
-	int		map_y;
-	int		step_x;// Direction of movement along the X-axis
-	int		step_y;
-	int		hit_side;//side hit by ray north = 0  south = 1 etc
-}	t_raycasting;
+	double	delta_h;// Distance between horizontal crossings
+	double	delta_v;// Distance between vertical crossings
+	double	distance_h;// Distance to next horizontal crossing
+	double	distance_v;// Distance to next vertical crossing
+	double	x;// Ray origin X (player cordinate)
+	double	y;// Ray origin Y (player cordinate)
+	double	angle_abs;// Ray angle relative to the map
+	double	angle_rel;// Ray angle relative to the player
+	int		map_x;// Current cell X
+	int		map_y;// Current cell Y
+	int		step_x;// X-axis step direction
+	int		step_y;// Y-axis step direction
+	int		hit_side;// Wall face hit by the ray
+	double	hit_x;// Wall intersection X
+	double	hit_y;// Wall intersection Y
+	int		texture_x; // Horizontal pixel index in the selected texture
+
+
+}	t_ray;
 
 typedef struct s_rendering
 {
-	int		nbr_ray;// same a monoitor width
-	int		column_x;// horizotal position of the column to draw  in pixels
-	double	dist_wall;// distance between player and wall returned by dda
-	double	corrected_dist;// distance between player and wall returned by dda and corrected fish eye
-	double	k;// Projection scale factor from world units to screen pixels
-	double	ratio;// Apparent wall height on the virtual projection plane at a distance of 1 unit (similar triangles thales)
-	double	wall_height; // Projected wall height in pixels
-	int		start_y;
-	int		end_y;
-} t_rendering ;
+	int		nbr_ray;// Remaining rays
+	int		column_x;// Screen column index
+	double	dist_wall;// Raw ray distance
+	double	corrected_dist;// Fish-eye corrected distance
+	double	k;// Projection focal length in pixels
+	double	ratio;// Inverse corrected distance
+	double	wall_height;// Projected wall height in pixels
+	int		start_y;// First visible wall pixel
+	int		end_y;// Last visible wall pixel
+}	t_rendering;
 
 typedef struct s_data
 {
@@ -187,7 +192,7 @@ typedef struct s_data
 	t_keys			keys;
 	t_mouse			mouse;
 	t_time			time;
-	t_raycasting	ray;
+	t_ray			ray;
 	t_rendering		render;
 	bool			focused;
 }	t_data;

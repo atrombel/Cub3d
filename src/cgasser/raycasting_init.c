@@ -2,7 +2,7 @@
 #include "cgasser.h"
 #include "atrombel.h"
 
-void	print_ray(t_raycasting *ray) // a delete
+void	print_ray(t_ray *ray) // a delete
 {
 	if (!ray)
 		return ;
@@ -24,7 +24,7 @@ void	print_ray(t_raycasting *ray) // a delete
 
 // dir_x is the horizontal component of the ray's direction vector.
 // delta_x is the horizontal distance to the next vertical grid boundary.
-void	ray_first_delta_v(t_raycasting *ray)
+void	ray_first_delta_v(t_ray *ray)
 {
 	double	dir_x;
 	double	delta_x;
@@ -53,7 +53,7 @@ void	ray_first_delta_v(t_raycasting *ray)
 	}
 }
 
-void	ray_first_delta_h(t_raycasting *ray)
+void	ray_first_delta_h(t_ray *ray)
 {
 	double dir_y;
 	double	delta_y;
